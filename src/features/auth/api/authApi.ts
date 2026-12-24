@@ -1,5 +1,5 @@
 import type { User } from "../../../entities/user/model/types";
-import { baseApi } from "../../../shared/api/baseApi";
+import { baseApi, markSessionExpired } from "../../../shared/api/baseApi";
 
 export interface LoginRequest {
   email: string;
@@ -10,13 +10,12 @@ export interface RegisterRequest extends LoginRequest {
   name: string;
 }
 
-export interface VerifyEmailRequest {
-  email: string;
-  code: string;
-}
+export type VerifyEmailRequest =
+  | { token: string }
+  | { email: string; code: string };
 
 interface MessageResponse {
-  message: string;
+  message?: string;
 }
 
 export const authApi = baseApi.injectEndpoints({
@@ -24,12 +23,9 @@ export const authApi = baseApi.injectEndpoints({
     registerUser: build.mutation<MessageResponse, RegisterRequest>({
       query: (body) => ({ url: "/auth/register", method: "POST", body }),
     }),
-    verifyEmail: build.mutation<{ user: User }, VerifyEmailRequest>({
+    verifyEmail: build.mutation<MessageResponse, VerifyEmailRequest>({
       query: (body) => ({ url: "/auth/verify-email", method: "POST", body }),
       invalidatesTags: ["User"],
-    }),
-    resendVerification: build.mutation<MessageResponse, { email: string }>({
-      query: (body) => ({ url: "/auth/resend-verification", method: "POST", body }),
     }),
     login: build.mutation<{ user: User }, LoginRequest>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
@@ -41,10 +37,10 @@ export const authApi = baseApi.injectEndpoints({
       async onQueryStarted(_, { dispatch, queryFulfilled }) {
         try {
           await queryFulfilled;
-          // після виходу очищаємо весь кеш, Header одразу оновлюється
+          markSessionExpired();
           dispatch(baseApi.util.resetApiState());
         } catch {
-          // помилку виходу обробляти не потрібно
+          // The mutation error is surfaced by the logout button.
         }
       },
     }),
@@ -54,7 +50,6 @@ export const authApi = baseApi.injectEndpoints({
 export const {
   useRegisterUserMutation,
   useVerifyEmailMutation,
-  useResendVerificationMutation,
   useLoginMutation,
   useLogoutMutation,
 } = authApi;

@@ -1,35 +1,19 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { AuthModalHeader } from "../../features/auth/ui/AuthModalHeader";
 import { LoginForm } from "../../features/auth/ui/LoginForm";
+import { Modal } from "../../shared/ui/Modal";
 
 export function LoginPage() {
   const navigate = useNavigate();
 
   return (
-    <section className="auth-page">
+    <Modal isOpen ariaLabel="Авторизація" onRequestClose={() => navigate("/")}>
       <div className="auth-card">
-        <header className="auth-card__header">
-          <h1>
-            <span className="auth-card__active-tab">Авторизація</span>
-            <span className="auth-card__separator"> / </span>
-            <Link className="auth-card__inactive-tab" to="/register">
-              Реєстрація
-            </Link>
-          </h1>
-          <button
-            className="auth-card__close"
-            type="button"
-            aria-label="Закрити"
-            onClick={() => navigate("/")}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </header>
+        <AuthModalHeader activeTab="login" onClose={() => navigate("/")} />
         <div className="auth-card__body">
           <LoginForm onSuccess={() => navigate("/")} onCancel={() => navigate("/")} />
         </div>
       </div>
-    </section>
+    </Modal>
   );
 }

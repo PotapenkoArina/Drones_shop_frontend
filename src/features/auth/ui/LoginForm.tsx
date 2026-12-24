@@ -28,6 +28,7 @@ export function LoginForm({
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = async (values: LoginValues) => {
+    if (isLoading) return;
     try {
       await login(values).unwrap();
       onSuccess?.();
@@ -47,8 +48,8 @@ export function LoginForm({
           aria-invalid={Boolean(errors.email)}
           {...register("email")}
         />
+        {errors.email && <span role="alert">{errors.email.message}</span>}
       </label>
-      {errors.email && <p role="alert">{errors.email.message}</p>}
 
       <label>
         Пароль
@@ -74,8 +75,8 @@ export function LoginForm({
             </svg>
           </button>
         </span>
+        {errors.password && <span role="alert">{errors.password.message}</span>}
       </label>
-      {errors.password && <p role="alert">{errors.password.message}</p>}
 
       <button className="auth-form__forgot" type="button">
         Забули пароль?
@@ -84,7 +85,12 @@ export function LoginForm({
       {error && <p role="alert">{getErrorMessage(error)}</p>}
 
       <div className="auth-form__actions">
-        <button className="auth-form__cancel" type="button" onClick={onCancel}>
+        <button
+          className="auth-form__cancel"
+          type="button"
+          onClick={onCancel}
+          disabled={isLoading}
+        >
           <img src="/cancel.svg" alt="Скасувати" />
         </button>
         <button
@@ -93,7 +99,11 @@ export function LoginForm({
           disabled={isLoading}
           aria-label={isLoading ? "Зачекайте..." : "Увійти"}
         >
-          <img src="/Log_in.svg" alt="" />
+          {isLoading ? (
+            <span className="auth-spinner" aria-label="Завантаження" />
+          ) : (
+            <img src="/Log_in.svg" alt="" />
+          )}
         </button>
       </div>
     </form>
