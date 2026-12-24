@@ -1,0 +1,35 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #0c122a;
+  background: #f3f6fb;
+}
+
+main {
+  min-height: calc(100vh - 56px);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 360px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+[role="alert"] {
+  margin: 0;
+  color: #c0392b;
+  font-size: 14px;
+}
