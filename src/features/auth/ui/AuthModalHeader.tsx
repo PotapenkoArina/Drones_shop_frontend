@@ -1,29 +1,51 @@
 import { Link } from "react-router-dom";
 
+type Tab = "login" | "register";
+
 export function AuthModalHeader({
   activeTab,
+  title,
+  onTabChange,
   onClose,
 }: {
-  activeTab: "login" | "register";
+  activeTab?: Tab;
+  title?: string;
+  onTabChange?: (tab: Tab) => void;
   onClose: () => void;
 }) {
+  const renderTab = (tab: Tab, label: string, to: string) => {
+    if (activeTab === tab) {
+      return <span className="auth-card__active-tab">{label}</span>;
+    }
+    if (onTabChange) {
+      return (
+        <button
+          type="button"
+          className="auth-card__inactive-tab auth-card__tab-btn"
+          onClick={() => onTabChange(tab)}
+        >
+          {label}
+        </button>
+      );
+    }
+    return (
+      <Link className="auth-card__inactive-tab" to={to}>
+        {label}
+      </Link>
+    );
+  };
+
   return (
     <header className="auth-card__header">
       <h1>
-        {activeTab === "login" ? (
-          <span className="auth-card__active-tab">Авторизація</span>
+        {title ? (
+          <span className="auth-card__active-tab">{title}</span>
         ) : (
-          <Link className="auth-card__inactive-tab" to="/login">
-            Авторизація
-          </Link>
-        )}
-        <span className="auth-card__separator"> / </span>
-        {activeTab === "register" ? (
-          <span className="auth-card__active-tab">Реєстрація</span>
-        ) : (
-          <Link className="auth-card__inactive-tab" to="/register">
-            Реєстрація
-          </Link>
+          <>
+            {renderTab("login", "Авторизація", "/login")}
+            <span className="auth-card__separator"> / </span>
+            {renderTab("register", "Реєстрація", "/register")}
+          </>
         )}
       </h1>
       <button

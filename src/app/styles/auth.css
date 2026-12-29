@@ -56,6 +56,16 @@
   color: #0c122a;
 }
 
+.auth-card__tab-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 .auth-card__inactive-tab {
   color: #9ca3af;
   text-decoration: none;
@@ -71,8 +81,7 @@
   display: grid;
   place-items: center;
   flex: 0 0 auto;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
+  border: none;
   background: #fff;
   color: #0c122a;
   cursor: pointer;
@@ -85,6 +94,7 @@
   stroke: currentColor;
   stroke-width: 2.5;
   stroke-linecap: round;
+  border: none;
 }
 
 .auth-card__body {
@@ -274,6 +284,77 @@
   cursor: pointer;
 }
 
+.auth-card__text {
+  margin: 0 0 16px;
+  text-align: center;
+}
+
+.auth-card__text strong {
+  overflow-wrap: anywhere;
+}
+
+.auth-card__note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  opacity: 0.7;
+  text-align: center;
+}
+
+.auth-card__message {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
+.auth-card__message--error {
+  color: #c8281e;
+}
+
+.auth-card__link-btn {
+  align-self: flex-start;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-card__link-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.auth-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 62px;
+  background: #0f1b2d;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.auth-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-primary-btn--compact {
+  align-self: center;
+  width: min(220px, 100%);
+  min-height: 42px;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+
 .verification-form {
   display: flex;
   width: 100%;
@@ -355,3 +436,4 @@
     padding-left: 18px;
   }
 }
+

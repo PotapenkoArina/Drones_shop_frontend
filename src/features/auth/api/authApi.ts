@@ -27,6 +27,13 @@ export const authApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/auth/verify-email", method: "POST", body }),
       invalidatesTags: ["User"],
     }),
+    resendVerification: build.mutation<MessageResponse, { email: string }>({
+      query: (body) => ({
+        url: "/auth/resend-verification",
+        method: "POST",
+        body,
+      }),
+    }),
     login: build.mutation<{ user: User }, LoginRequest>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
       // після входу дані користувача оновлюються, Header змінюється одразу
@@ -50,6 +57,7 @@ export const authApi = baseApi.injectEndpoints({
 export const {
   useRegisterUserMutation,
   useVerifyEmailMutation,
+  useResendVerificationMutation,
   useLoginMutation,
   useLogoutMutation,
 } = authApi;

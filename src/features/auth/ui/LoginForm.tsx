@@ -28,12 +28,11 @@ export function LoginForm({
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   const onSubmit = async (values: LoginValues) => {
-    if (isLoading) return;
     try {
       await login(values).unwrap();
       onSuccess?.();
     } catch {
-      // помилку показуємо нижче через error
+
     }
   };
 
@@ -77,7 +76,6 @@ export function LoginForm({
         </span>
         {errors.password && <span role="alert">{errors.password.message}</span>}
       </label>
-
       <button className="auth-form__forgot" type="button">
         Забули пароль?
       </button>
@@ -85,12 +83,7 @@ export function LoginForm({
       {error && <p role="alert">{getErrorMessage(error)}</p>}
 
       <div className="auth-form__actions">
-        <button
-          className="auth-form__cancel"
-          type="button"
-          onClick={onCancel}
-          disabled={isLoading}
-        >
+        <button className="auth-form__cancel" type="button" onClick={onCancel}>
           <img src="/cancel.svg" alt="Скасувати" />
         </button>
         <button
@@ -99,13 +92,9 @@ export function LoginForm({
           disabled={isLoading}
           aria-label={isLoading ? "Зачекайте..." : "Увійти"}
         >
-          {isLoading ? (
-            <span className="auth-spinner" aria-label="Завантаження" />
-          ) : (
-            <img src="/Log_in.svg" alt="" />
-          )}
+          <img src="/Log_in.svg" alt="" />
         </button>
       </div>
     </form>
   );
-}
+}         

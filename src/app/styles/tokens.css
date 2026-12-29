@@ -1,0 +1,20 @@
+:root{
+    --color-primary: #0c122a;
+    --color-text:#0c122a;
+    --color-muted:#8b8f9a;
+    --color-bg: #ffffff;
+    --color-hero-bg:#cdd5dd;
+    --color-border:#e4e4e7;
+    --color-accent:#b62d11;
+    --font-base: "Manrope Variable",sans-serif;
+    --font-display: "Unbounded Variable", sans-serif;
+    --border-radius: 100px;
+    /* clamp - цсс ф-ція, яка задає значення в заданих межах, перший параметр - мінімальнийб, другий - бажаний, третій- максимальний  */
+    /* rem - залежить від розміру шрифту у користувача, 1 rem = 16px */
+    /* vw - залежить від розмірів екрану(висоти) */
+    --space-page: clamp(1rem, 0.47rem + 2.25vw, 2.5rem);
+    --fs-hero: clamp(1.75rem, 1rem + 3.19vw, 5rem);
+    --drone-width: clamp(18.75rem, 11.27rem + 31.92vw, 56rem);
+    --max-content-width: 1360px 
+
+}
