@@ -1,0 +1,72 @@
+.hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--space-page) 0;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+/* Дрон частково заходить на білий блок нижче */
+.drone {
+  display: block;
+  width: var(--drone-width);
+  max-width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  margin-bottom: calc(var(--drone-width) * -0.25);
+}
+
+.side {
+  position: absolute;
+  right: var(--space-page);
+  bottom: calc(var(--drone-width) * -0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: min(17.5rem, 22vw);
+  text-align: left;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-base);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Планшети і телефони: усе в одну колонку */
+@media (max-width: 900px) {
+  .hero {
+    padding-bottom: 2.5rem;
+  }
+
+  .drone {
+    margin-bottom: 0;
+  }
+
+  .side {
+    position: static;
+    align-items: center;
+    width: min(26rem, 100%);
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+}

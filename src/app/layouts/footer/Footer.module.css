@@ -1,0 +1,61 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 var(--space-page) 2.5rem;
+  background: var(--color-hero-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+  text-align: center;
+  scroll-margin-top: 1.5rem;
+}
+
+/* Великий блідий логотип як водяний знак */
+.logo {
+  display: block;
+  width: min(90%, 68rem);
+  height: auto;
+  opacity: 0.1;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+}
+
+.link {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+a.link:hover {
+  opacity: 0.6;
+}
+
+.copy {
+  width: min(100%, var(--max-content-width));
+  margin: 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(12 18 42 / 12%);
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .nav {
+    gap: 0.75rem 1.5rem;
+  }
+}

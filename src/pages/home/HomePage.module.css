@@ -1,0 +1,231 @@
+.page {
+  --arch: clamp(5rem, 2.5rem + 11vw, 12.5rem);
+
+  overflow-x: clip;
+  background: var(--color-hero-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--drone-width) * 0.3 + 5rem) var(--space-page) 5rem;
+  border-radius: 50% 50% 0 0 / var(--arch) var(--arch) 0 0;
+  background: var(--color-bg);
+}
+
+.section {
+  width: min(100%, var(--max-content-width));
+  margin-inline: auto;
+  scroll-margin-top: 1.5rem;
+}
+
+.section + .section {
+  margin-top: clamp(5rem, 3rem + 8vw, 9rem);
+}
+
+.title {
+  margin: 0 0 2rem;
+  color: var(--color-hero-bg);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.action {
+  display: flex;
+  justify-content: center;
+}
+
+/* Про нас */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.aboutText {
+  max-width: 35rem;
+  margin: 0 0 2rem;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Нове на сайті */
+.newGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7rem 1.25rem;
+  margin: 0;
+  padding: 5.5rem 0 0;
+  list-style: none;
+}
+
+.newCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 18.75rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-position: center;
+  background-size: cover;
+  color: var(--color-bg);
+}
+
+.sun {
+  background-image:
+    url("/images/new-bg-1.jpg"),
+    linear-gradient(160deg, #e8b54a 0%, #c98a1d 100%);
+}
+
+.forest {
+  background-image:
+    url("/images/new-bg-2.jpg"),
+    linear-gradient(160deg, #5c8a3a 0%, #1f3d1b 100%);
+}
+
+.lake {
+  background-image:
+    url("/images/new-bg-3.jpg"),
+    linear-gradient(160deg, #3aa1b5 0%, #1b6a7b 100%);
+}
+
+.newDrone {
+  position: absolute;
+  top: -5rem;
+  left: 50%;
+  width: min(16.25rem, 70%);
+  height: auto;
+  transform: translateX(-50%);
+}
+
+.newFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 8.75rem;
+}
+
+.newName {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.8rem + 1.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.newSubtitle {
+  margin: 0 0 1.25rem;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.newPrice {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* Каталог */
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+  margin: 3rem 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Статистика із заокругленим низом */
+.stats {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem var(--space-page) calc(var(--arch) + 2rem);
+  border-radius: 0 0 50% 50% / 0 0 var(--arch) var(--arch);
+  background: var(--color-bg);
+}
+
+.statsList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.statsItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.statsValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statsLabel {
+  font-size: 14px;
+}
+
+/* Планшети */
+@media (max-width: 1100px) {
+  .catalogGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .newGrid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 35rem;
+    margin-inline: auto;
+  }
+}
+
+/* Для вузького екрана hero йде в одну колонку, тому відступ зверху менший */
+@media (max-width: 900px) {
+  .body {
+    padding-top: calc(var(--arch) * 0.6 + 2rem);
+    padding-bottom: 3rem;
+  }
+}
+
+/* Телефони */
+@media (max-width: 600px) {
+  .newCard {
+    padding: 1.25rem;
+  }
+
+  .newFooter {
+    flex-wrap: wrap;
+  }
+
+  .catalogGrid {
+    gap: 2rem 1rem;
+  }
+
+  .statsList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .catalogGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

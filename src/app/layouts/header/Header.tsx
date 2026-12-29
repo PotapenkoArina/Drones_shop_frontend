@@ -39,7 +39,6 @@ export function Header({ variant = "default", children }: HeaderProps) {
     };
   }, [isMenuOpen]);
 
-  // Після виходу меню закривається
   useEffect(() => {
     if (!user) setIsMenuOpen(false);
   }, [user]);
@@ -56,7 +55,7 @@ export function Header({ variant = "default", children }: HeaderProps) {
     <header className={styles.header} data-variant={variant}>
       <div className={styles.bar}>
         <nav className={styles.nav} aria-label="Головна навігація">
-          <Link to="/" className={styles.link}>Каталог</Link>
+          <a href="#catalog" className={styles.link}>Каталог</a>
           <a href="#about" className={styles.link}>Про нас</a>
           <a href="#contacts" className={styles.link}>Контакти</a>
         </nav>

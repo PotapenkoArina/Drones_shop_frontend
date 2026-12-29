@@ -1,3 +1,5 @@
+import type { SerializedError } from "@reduxjs/toolkit";
+import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useState } from "react";
 import { getErrorMessage } from "../../../shared/api/getErrorMessage";
 import {
@@ -51,7 +53,12 @@ export function CheckEmailView({
         isError: false,
       });
     } catch (e) {
-      setResendMessage({ text: getErrorMessage(e), isError: true });
+      setResendMessage({
+        text:
+          getErrorMessage(e as FetchBaseQueryError | SerializedError) ??
+          "Сталася помилка. Спробуйте ще раз",
+        isError: true,
+      });
     }
   };
 

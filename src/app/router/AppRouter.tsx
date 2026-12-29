@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { CatalogPage } from "../../pages/catalog/CatalogPage";
+import { HomePage } from "../../pages/home/HomePage";
 import { LoginPage } from "../../pages/login/LoginPage";
 import { RegisterPage } from "../../pages/register/RegisterPage";
 import { VerifyEmailPage } from "../../pages/verify-email/VerifyEmailPage";
@@ -9,12 +9,12 @@ export function AppRouter() {
   return (
     <Routes>
       <Route element={<MainLayout />}>
-        <Route index element={<CatalogPage />} />
+        <Route index element={<HomePage />} />
         <Route
           path="login"
           element={
             <>
-              <CatalogPage />
+              <HomePage />
               <LoginPage />
             </>
           }
@@ -23,7 +23,7 @@ export function AppRouter() {
           path="register"
           element={
             <>
-              <CatalogPage />
+              <HomePage />
               <RegisterPage />
             </>
           }
@@ -32,7 +32,7 @@ export function AppRouter() {
           path="verify-email"
           element={
             <>
-              <CatalogPage />
+              <HomePage />
               <VerifyEmailPage />
             </>
           }
